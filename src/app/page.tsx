@@ -10,20 +10,25 @@ import { useFavorites } from '../context/FavoritesContext';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<'inicio' | 'animes' | 'populares' | 'favoritos'>('inicio');
-  // NOVO: Estado para armazenar o que o usuário digita na busca
   const [searchQuery, setSearchQuery] = useState('');
   
+  // NOVO: Estado para armazenar o gênero selecionado ('Todos' por padrão)
+  const [selectedGenre, setSelectedGenre] = useState<string>('Todos');
+
   const { favorites } = useFavorites();
   const listagemAnimes: Anime[] = animesData;
 
+  // Lista dinâmica de gêneros gerada automaticamente a partir do seu JSON
+  const generosDisponiveis = ['Todos', ...Array.from(new Set(listagemAnimes.map(anime => anime.genre)))];
+
   const animeDestaque = listagemAnimes[0] || {
     title: "Solo Leveling",
-    genre: "Action",
-    image: "https://cdn.myanimelist.net/images/anime/1170/141143.jpg",
+    genre: "Ação",
+    image: "https://i.pinimg.com/736x/21/df/b7/21dfb731ddf9ee0662d0dd4b8bb61db3.jpg",
     rating: 9.5
   };
 
-  // Lógica de filtragem avançada (Aba + Busca por texto)
+  // Lógica de filtragem tripla combinada (Aba + Busca + Gênero)
   const getFilteredAnimes = () => {
     let filtrados = listagemAnimes;
 
@@ -41,7 +46,12 @@ export default function Home() {
         break;
     }
 
-    // 2º Filtro: Pelo texto da pesquisa (ignora maiúsculas/minúsculas)
+    // 2º Filtro: Por Gênero (Apenas se não for 'Todos')
+    if (selectedGenre !== 'Todos') {
+      filtrados = filtrados.filter(anime => anime.genre.toLowerCase() === selectedGenre.toLowerCase());
+    }
+
+    // 3º Filtro: Pelo texto digitado na barra de pesquisa
     if (searchQuery.trim() !== '') {
       filtrados = filtrados.filter(anime => 
         anime.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -67,7 +77,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white antialiased">
-      {/* Passamos as novas propriedades de busca para a Navbar */}
       <Navbar 
         activeTab={activeTab} 
         setActiveTab={setActiveTab} 
@@ -101,13 +110,34 @@ export default function Home() {
         </section>
       )}
 
-      {/* Se estiver buscando ou fora da home inicial, empurra o conteúdo para baixo da navbar fixa */}
+      {/* Conteúdo Principal */}
       <main className={`max-w-7xl mx-auto px-6 pb-12 ${activeTab !== 'inicio' || searchQuery ? 'pt-28' : 'pt-12'}`}>
+        
+        {/* NOVO: Fileira de botões rápidos para filtro de gênero */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+          {generosDisponiveis.map((genero) => (
+            <button
+              key={genero}
+              onClick={() => setSelectedGenre(genero)}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all border whitespace-nowrap ${
+                selectedGenre === genero
+                  ? 'bg-red-600 text-white border-red-600 shadow-md shadow-red-600/20 scale-105'
+                  : 'bg-gray-900 text-gray-400 border-gray-850 hover:text-white hover:bg-gray-800'
+              }`}
+            >
+              {genero}
+            </button>
+          ))}
+        </div>
+
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="text-xl md:text-2xl font-black tracking-tight flex items-center gap-2">
               <span className="w-1.5 h-6 bg-red-600 rounded-full"></span>
               {getSectionTitle()}
+              {selectedGenre !== 'Tech' && selectedGenre !== 'Todos' && (
+                <span className="text-gray-500 font-medium text-sm md:text-base">({selectedGenre})</span>
+              )}
             </h2>
             <p className="text-xs text-gray-500 mt-1">
               Encontrados: {animesExibidos.length} título(s)
@@ -124,12 +154,15 @@ export default function Home() {
         ) : (
           <div className="flex flex-col items-center justify-center py-20 border border-dashed border-gray-900 rounded-2xl bg-gray-950/30">
             <span className="text-4xl mb-3">🔍</span>
-            <p className="text-gray-400 font-medium text-sm">Nenhum anime corresponde à sua busca.</p>
+            <p className="text-gray-400 font-medium text-sm">Nenhum anime corresponde aos filtros selecionados.</p>
             <button 
-              onClick={() => setSearchQuery('')} 
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedGenre('Todos');
+              }} 
               className="mt-4 text-xs font-bold text-red-500 hover:underline"
             >
-              Limpar pesquisa
+              Resetar todos os filtros
             </button>
           </div>
         )}

@@ -2,15 +2,19 @@
   {
     "id": 1,
     "title": "Solo Leveling",
-    "image": "https://cdn.myanimelist.net/images/anime/1170/141143.jpg",
-    "genre": "Action",
-    "rating": 9.5
+    "genre": "Ação",
+    "image": "../imagens/sololevel.jpg",
+    "rating": 9.5,
+    "description": "Em um mundo onde caçadores lutam contra monstros mortais para proteger a humanidade, Sung Jinwoo, o caçador mais fraco de todos, descobre um sistema misterioso que permite a ele 'subir de nível' infinitamente.",
+    "trailerUrl": "https://www.youtube.com/embed/A1wE2nU7kY0"
   },
   {
     "id": 2,
-    "title": "Naruto",
-    "image": "https://cdn.myanimelist.net/images/anime/13/17405.jpg",
-    "genre": "Adventure",
-    "rating": 9.0
+    "title": "Naruto Shippuden",
+    "genre": "Shounen",
+    "image": "../imagens/Naruto Shippuden.jpg",
+    "rating": 9.0,
+    "description": "Naruto Uzumaki retorna à Vila da Folha após anos de treinamento com Jiraiya. Agora mais forte, ele busca resgatar seu amigo Sasuke enquanto enfrenta a perigosa organização Akatsuki.",
+    "trailerUrl": "https://www.youtube.com/embed/1dy2zPPrqDo"
   }
 ]
