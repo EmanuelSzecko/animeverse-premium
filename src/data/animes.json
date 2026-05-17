@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Solo Leveling",
+    "image": "https://cdn.myanimelist.net/images/anime/1170/141143.jpg",
+    "genre": "Action",
+    "rating": 9.5
+  },
+  {
+    "id": 2,
+    "title": "Naruto",
+    "image": "https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+    "genre": "Adventure",
+    "rating": 9.0
+  }
+]
